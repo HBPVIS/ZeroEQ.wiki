@@ -43,4 +43,4 @@ Note: flatbuffers is forked from google/flatbuffers and contains HBP changes and
 
 # Commit procedure at BBP
 
-All git commits must go through a pull request and must be code reviewed + validated by the Jenkins CI system to be merged. At the time of writing, Jenkins builds on RHEL 6.5 and Ubuntu 14.04. Windows and OSX might be added later.
+All git commits must go through a pull request and must be code reviewed + validated by the Jenkins CI system to be merged. At the time of writing, Jenkins builds on RHEL 6.5 and Ubuntu 14.04. Windows and OS X support might be added at a later time.
