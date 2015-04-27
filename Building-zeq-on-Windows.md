@@ -20,7 +20,7 @@ Note: The version that is automatically found by CMake will be used. Manual chan
 ## Git
 
  * make sure git is installed 
- * add path to git executable to PATH environment variable (if Lunchbox and Flatbuffers should be automatically downloaded during the build process)
+ * check if path to git executable is in PATH environment variable (if Lunchbox and Flatbuffers should be automatically downloaded during the build process)
 
 
 ## Flatbuffers and Lunchbox
