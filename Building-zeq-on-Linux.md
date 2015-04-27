@@ -19,4 +19,5 @@ cmake -DINSTALL_PACKAGES=1 ..
 ```
 to automatically install the system packages required (boost, zmq...), or install them manually (e.g. apt in Ubuntu/Debian; Macports in OS X).
 
-After the build process is finished, the libraries will be created under build/lib and binaries under build/bin
+After the build process is finished, the libraries will be created under build/lib and binaries under build/bin. The installation of the built artifacts can be achieved by make install, and they will be placed in the directory specified in the CMAKE_INSTALL_PREFIX.
+
