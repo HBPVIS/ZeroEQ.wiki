@@ -10,7 +10,7 @@ git clone https://github.com/HBPVIS/zeq.git
 mkdir zeq/build
 cd zeq/build
 cmake .. 
-make -j8
+make -j8 #parallel build using 8 processes
 ```
 This process will clone all the dependent projects (FlatBuffers and Lunchbox) under zeq/, and build them in the build directory.
 In the configuration step, the INSTALL_PACKAGES definition can be specified as:
