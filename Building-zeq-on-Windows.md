@@ -50,5 +50,6 @@ Clone zeq from https://github.com/HBPVIS/zeq with the git tool of your choice
 `msbuild INSTALL.vcxproj /p:BuildInParallel=true /m:4 /v:m `
 
 ## With pre-build Flatbuffers and Lunchbox
+ * you can simply build the project within the Visual Studio IDE
 
 ???
