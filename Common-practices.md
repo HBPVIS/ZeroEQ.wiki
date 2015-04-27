@@ -1,0 +1,40 @@
+# Overview of the current build system
+
+## UNIX build procedure for ZEQ
+
+  git clone https://github.com/HBPVIS/zeq.git
+  mkdir zeq/build
+  cd zeq/build
+  cmake ..
+  make
+
+Or:
+  cmake .. --build build/
+  make
+
+## Notes
+
+For user convenience, building with Buildyard is still supported.
+
+Deprecated artefacts from Buildayard in the CMake directory:
+- depends.txt
+- FindRequired.cmake
+- zeq.cmake (?)
+
+Also deprecated:
+.travis.yml (free, open source continuous integration service).
+
+## How the build system works
+
+The CMake configure step performs the following actions:
+1) It clones CMake/common from https://github.com/Eyescale/CMake.git. This is defined in the .gitexternals file in the project root, which is processed by GitExternals.cmake in the CMake directory. These files must always be inside the project.
+2) .gitsubprojects is parsed by SubProject.cmake from the newly cloned CMake/common. For each entry in this file, it first tries to locate the package in system locations. If the package can't be found, it clones the project using the specified url and SHA1. The whole subproject functionality can be disabled by passed DISABLE_SUBPROJECTS to cmake. All subprojects need to be compatible with the CMake functionality (see https://github.com/Eyescale/CMake/blob/master/SubProject.cmake).
+3) Then the project is configured using standard CMake procedure.
+
+Note: flatbuffers is fork from google/flatbuffers and contains HBP changes and is subproject compatible.
+
+### About "system dependencies"
+
+Libraries like boost and zmq are available as system packages on many Linux distributions and through Macports on OSX. They are not listed as subprojects. It is the responsibility of the developer to install these through the appropriate package management system - optionally, using cmake -DINSTALL_PACKAGES=1 will do it on Debian and OSX.
+
+
