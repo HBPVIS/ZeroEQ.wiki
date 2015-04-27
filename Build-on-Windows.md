@@ -1,6 +1,8 @@
-# Boost 
+# Prerequisites
+ 
+## Boost 
 
-at least Boost 1.41.0 
+ * at least Boost 1.41.0 
  * for zeq: unit_test_framework
  * for lunchbox: regex serialization filesystem system thread unit_test_framework
  * e.g. pre-build: http://boost.teeks99.com 
@@ -9,8 +11,39 @@ at least Boost 1.41.0
 Note: The version that is automatically found by CMake will be used. Manual changes in CMake have no influences?!
 
 
-# ZMQ
+## ZMQ
 
-at least libzmq 4.0
- * need to install the zmq project in order to receive correct directory structure (libaries in */lib)
+ * at least libzmq 4.0
+ * need to install the zmq project in order to receive correct directory structure (libraries in */lib)
  * environment variable: LIBZMQ_ROOT_DIR
+
+## Git
+
+ * make sure git is installed 
+ * add path to git executable to PATH environment variable (if Lunchbox and Flatbuffers should be automatically downloaded during the build process)
+
+
+## Flatbuffers and Lunchbox
+
+still need to check how this works to pre-build flatbuffers and Lunchbox -> then it could be found automatically by CMake for ZEQ?!?!?!?!?
+**Re-check everything in CMake for this**
+
+
+# CMake ZEQ
+
+ * configure
+ * be sure do have write rights to the install directory
+ * generate
+
+# Build ZEQ
+
+## Without pre-build Flatbuffers and Lunchbox
+
+ * run in a visual studio command line 
+ 
+`msbuild ALL_BUILD.vcxproj /p:BuildInParallel=true /m:4 /v:m `
+`msbuild INSTALL.vcxproj /p:BuildInParallel=true /m:4 /v:m `
+
+## With pre-build Flatbuffers and Lunchbox
+
+???
