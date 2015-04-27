@@ -1,0 +1,1 @@
+Information on how to build zeq on Linux
