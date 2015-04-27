@@ -27,8 +27,11 @@ Also deprecated:
 ## How the build system works
 
 The CMake configure step performs the following actions:
+
 1. It clones CMake/common from https://github.com/Eyescale/CMake.git. This is defined in the .gitexternals file in the project root, which is processed by GitExternals.cmake in the CMake directory. These files must always be inside the project.
+
 2. .gitsubprojects is parsed by SubProject.cmake from the newly cloned CMake/common. For each entry in this file, it first tries to locate the package in system locations. If the package can't be found, it clones the project using the specified url and SHA1. The whole subproject functionality can be disabled by passed DISABLE_SUBPROJECTS to cmake. All subprojects need to be compatible with the CMake functionality (see https://github.com/Eyescale/CMake/blob/master/SubProject.cmake).
+
 3. Then the project is configured using standard CMake procedure.
 
 Note: flatbuffers is fork from google/flatbuffers and contains HBP changes and is subproject compatible.
