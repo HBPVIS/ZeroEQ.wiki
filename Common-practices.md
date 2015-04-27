@@ -2,15 +2,18 @@
 
 ## UNIX build procedure for ZEQ
 
+```
   git clone https://github.com/HBPVIS/zeq.git
   mkdir zeq/build
   cd zeq/build
   cmake ..
   make
+```
 
 Or:
-  cmake .. --build build/
-  make
+```
+  cmake .. --build .
+```
 
 ## Notes
 
