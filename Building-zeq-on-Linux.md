@@ -1,9 +1,10 @@
 ### Dependencies
-* zmq (libzmq 4.0)
+* ZeroMQ (libzmq 4.0)
 * Boost 1.41 (unit_test_framework component is required)
+* Git (to download the CMake/common subtree and project dependencies)
 
 ### General
-The process to build zeq on Linux/Mac OS X is based on the superproject feature in the [CMake/common](https://github.com/Eyescale/CMake) subtree. Using this, several CMake subprojects (which typically depend on each other) can be build. In this case, the main dependencies are FlatBuffers and Lunchbox.
+The process to build zeq on Linux/Mac OS X is based on the superproject feature in the [CMake/common](https://github.com/Eyescale/CMake) subtree. Using this, several CMake subprojects (which typically depend on each other) can be build. In this case, the main dependencies are **FlatBuffers** and **Lunchbox**.
 ```
 git clone https://github.com/HBPVIS/zeq.git
 mkdir zeq/build
