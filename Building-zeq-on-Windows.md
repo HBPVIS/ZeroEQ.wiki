@@ -28,6 +28,11 @@ Note: The version that is automatically found by CMake will be used. Manual chan
 still need to check how this works to pre-build flatbuffers and Lunchbox -> then it could be found automatically by CMake for ZEQ?!?!?!?!?
 **Re-check everything in CMake for this**
 
+## ZEQ
+Clone zeq from https://github.com/HBPVIS/zeq with the git tool of your choice
+ * GitBash:
+   * cd to desired directory
+   * git clone https://github.com/HBPVIS/zeq 
 
 # CMake ZEQ
 
