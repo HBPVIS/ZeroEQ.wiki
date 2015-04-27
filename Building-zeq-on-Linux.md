@@ -18,3 +18,5 @@ In the configuration step, the INSTALL_PACKAGES definition can be specified as:
 cmake -DINSTALL_PACKAGES=1 ..
 ```
 to automatically install the system packages required (boost, zmq...), or install them manually (e.g. apt in Ubuntu/Debian; Macports in OS X).
+
+After the build process is finished, the libraries will be created under build/lib and binaries under build/bin
