@@ -1,10 +1,10 @@
 # Overview of the current build system
 
-## How the build system works
+## How the git subproject works
 
 The CMake configure step performs the following actions:
 
-1. It clones CMake/common from https://github.com/Eyescale/CMake.git. This is defined in the .gitexternals file in the project root, which is processed by GitExternals.cmake in the CMake directory. These files are present inside each of the BBP projects.
+1. It clones CMake/common from https://github.com/Eyescale/CMake.git. This is defined in the .gitexternals file in the project root, which is processed by GitExternals.cmake in the CMake directory. These files are present inside each of the BBP projects. The reason for this step is to have a set of common CMake files with the same base functionnalities for all projects. This step is not optional.
 2. .gitsubprojects is parsed by SubProject.cmake, which comes from the newly cloned CMake/common. For each entry in this file, it first tries to locate the package in system locations. If the package can't be found, it clones the project using the specified url and SHA1. The whole subproject functionality can be disabled by passing:
 ```
  -DDISABLE_SUBPROJECTS=1
@@ -36,5 +36,10 @@ Also deprecated:
 
 # Commit procedure at BBP
 
+## Code review and CI
+
 All git commits must go through a pull request and must be code reviewed + validated by the Jenkins CI system to be merged. The build also pass the cppcheck run (static code analyser tool) and all unit tests must succeed.
-At the time of writing, Jenkins builds on RHEL 6.5 and Ubuntu 14.04. Windows and OS X support might be added at a later time.
+
+## Supported platforms
+
+At the time of writing, Jenkins builds on RHEL 6.6 and Ubuntu 14.04. Windows and OS X support might be added at a later time.
