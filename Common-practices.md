@@ -10,6 +10,7 @@ The CMake configure step performs the following actions:
  -DDISABLE_SUBPROJECTS=1
 ```
 to cmake. All subprojects need to be compatible with the CMake functionality (see https://github.com/Eyescale/CMake/blob/master/SubProject.cmake).
+
 3. Then the project is configured using standard CMake procedure; all the dependencies are searched using FindPackages.cmake in the CMake folder. Any required dependency which is not found should print an error message and exit with an error. Optional dependencies which are not found will just generate a message, but the build will continue.
 
 ### About "system dependencies"
