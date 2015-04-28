@@ -51,6 +51,8 @@ After the build process is finished, the libraries will be created under build/l
 
 ## Flatbuffers and Lunchbox
 * To be checked how to pre-build flatbuffers and Lunchbox in Windows so zeq finds it automatically in the CMake configuration step.
+* Clone flatbuffers from https://github.com/BlueBrain/flatbuffers.git
+* Clone Lunchbox from https://github.com/Eyescale/Lunchbox
 
 ## Build ZEQ
 
