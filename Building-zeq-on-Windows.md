@@ -14,7 +14,8 @@ Note: The version that is automatically found by CMake will be used. Manual chan
 ## ZMQ
 
  * at least libzmq 4.0
- * need to install the zmq project in order to receive correct directory structure (libraries in */lib)
+ * when compiling zmq on your own, you need to install the zmq project in order to receive correct directory structure (libraries in */lib)
+ * pre-built binaries: http://zeromq.org/distro:microsoft-windows
  * environment variable: LIBZMQ_ROOT_DIR
 
 ## Git
@@ -46,9 +47,9 @@ Clone zeq from https://github.com/HBPVIS/zeq with the git tool of your choice
 
  * run in a visual studio command line 
  
-`msbuild ALL_BUILD.vcxproj /p:BuildInParallel=true /m:4 /v:m `
+`msbuild ALL_BUILD.vcxproj /m /v:m `
 and
-`msbuild INSTALL.vcxproj /p:BuildInParallel=true /m:4 /v:m `
+`msbuild INSTALL.vcxproj /m /v:m `
 
 ## With pre-build Flatbuffers and Lunchbox
  * you can simply build the project within the Visual Studio IDE
