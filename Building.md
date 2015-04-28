@@ -10,7 +10,7 @@ The common process to build zeq on any platform is based on the superproject fea
 git clone https://github.com/HBPVIS/zeq.git
 mkdir zeq/build
 cd zeq/build
-cmake ..
+cmake .. [ -G"Visual Studio 12 Win64" ] [ -DCMAKE_INSTALL_PREFIX:PATH="path_to_install" ]
 ```
 And then, on Unix systems:
 ```
@@ -18,7 +18,8 @@ make -j8  # parallel build, splitting the task into 8 jobs
 ```
 or on Windows:
 ```
-cmake .. --build .
+cmake --build . 
+cmake --build . --target INSTALL (in case you want to install)
 ```
 This process will clone all the dependent projects (FlatBuffers and Lunchbox) under zeq/, and build them in the build directory.
 In the configuration step, the INSTALL_PACKAGES definition can be specified as:
