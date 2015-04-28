@@ -23,6 +23,9 @@ Note: The version that is automatically found by CMake will be used. Manual chan
  * make sure git is installed 
  * check if path to git executable is in PATH environment variable (if Lunchbox and Flatbuffers should be automatically downloaded during the build process)
 
+## Python
+ * e.g. version 2.7.9
+ * e.g. from http://continuum.io/downloads
 
 ## Flatbuffers and Lunchbox
 
