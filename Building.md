@@ -34,6 +34,11 @@ After the build process is finished, the libraries will be created under build/l
 ### Boost
 * A pre-built version might be needed: http://boost.teeks99.com (be careful here, the prebuilds might actually not link, e.g., against your Python lib)
 * If you build boost on your own do not forget to change all library names by removing the prefix lib. Otherwise your libraries are not named properly to be found by CMake
+* If you encounter the meaningful message BOOST_NOT_FOUND, try invoking:
+```
+cmake 'path_to_build_dir' -DBoost_DEBUG=1
+```
+
 * The following environment variables need to be defined: BOOST_LIBRARYDIR, BOOST_ROOT (Warning! Beware of the backslashes, they can cause problems when present in the path definitions. Replace with forward slashes)
 * A common issue is that the boost version automatically found by CMake will always be used, and manual changes in the CMake configuration will have no effect. To be checked.
 
