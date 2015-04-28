@@ -4,7 +4,7 @@
 ** unit_test_framework component required for zeq
 ** regex serialization filesystem system thread unit_test_framework required for lunchbox
 * Git (to clone the CMake/common subtree and project dependencies)
-* Python 2.7.7 is required at the moment (CMake/common subtree to be fixed)
+* Python 2.7.9 is required at the moment (CMake/common subtree to be fixed)
 
 ### General
 The common process to build zeq on any platform is based on the superproject feature in the [CMake/common](https://github.com/Eyescale/CMake) subtree. Using this, several CMake subprojects (which typically depend on each other) can be build. In this case, the main dependencies are **FlatBuffers** and **Lunchbox**.
@@ -13,9 +13,12 @@ git clone https://github.com/HBPVIS/zeq.git
 mkdir zeq/build
 cd zeq/build
 cmake ..
+```
+And then, on Unix systems:
+```
 make -j8  # parallel build, splitting the task into 8 jobs
 ```
-or just:
+or on Windows:
 ```
 cmake .. --build .
 ```
@@ -42,6 +45,10 @@ After the build process is finished, the libraries will be created under build/l
 ## Git
 * The PATH environment variable needs to point to the git executable
 
+## Python
+* Binaries can be downloaded from http://continuum.io/downloads
+* The executable must be added to the PATH environment variable
+
 ## Flatbuffers and Lunchbox
 * To be checked how to pre-build flatbuffers and Lunchbox in Windows so zeq finds it automatically in the CMake configuration step.
 
@@ -57,4 +64,3 @@ and
 
 ### With pre-build Flatbuffers and Lunchbox
  * you can simply build the project within the Visual Studio IDE
-
