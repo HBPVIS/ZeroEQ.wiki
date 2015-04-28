@@ -1,0 +1,60 @@
+### Common dependencies
+* ZeroMQ (libzmq 4.0)
+* Boost 1.41
+** unit_test_framework component required for zeq
+** regex serialization filesystem system thread unit_test_framework required for lunchbox
+* Git (to clone the CMake/common subtree and project dependencies)
+* Python 2.7.7 is required at the moment (CMake/common subtree to be fixed)
+
+### General
+The common process to build zeq on any platform is based on the superproject feature in the [CMake/common](https://github.com/Eyescale/CMake) subtree. Using this, several CMake subprojects (which typically depend on each other) can be build. In this case, the main dependencies are **FlatBuffers** and **Lunchbox**.
+```
+git clone https://github.com/HBPVIS/zeq.git
+mkdir zeq/build
+cd zeq/build
+cmake ..
+make -j8  # parallel build, splitting the task into 8 jobs
+```
+or just:
+```
+cmake .. --build .
+```
+This process will clone all the dependent projects (FlatBuffers and Lunchbox) under zeq/, and build them in the build directory.
+In the configuration step, the INSTALL_PACKAGES definition can be specified as:
+```
+cmake -DINSTALL_PACKAGES=1 ..
+```
+to automatically install the system packages required (boost, zmq...), or install them manually (e.g. apt in Ubuntu/Debian; Macports in OS X). See "Common practices" page for more information.
+
+After the build process is finished, the libraries will be created under build/lib and binaries under build/bin. The installation of the built artifacts can be achieved by make install, and they will be placed in the directory specified in the CMAKE_INSTALL_PREFIX. This applies to the zeq library and also its dependencies.
+
+## Windows specifics
+### Boost
+* A pre-built version might be needed: http://boost.teeks99.com 
+* The following environment variables need to be defined: BOOST_LIBRARYDIR, BOOST_ROOT
+* A common issue is that the boost version automatically found by CMake will always be used, and manual changes in the CMake configuration will have no effect. To be checked.
+
+### ZMQ
+* When compiling zmq from source, the binaries need to be installed in order to obtain the correct directory structure (libraries in */lib).
+* Pre-built binaries can be found at: http://zeromq.org/distro:microsoft-windows
+* The following environment variable needs to be defined:: LIBZMQ_ROOT_DIR
+
+## Git
+* The PATH environment variable needs to point to the git executable
+
+## Flatbuffers and Lunchbox
+* To be checked how to pre-build flatbuffers and Lunchbox in Windows so zeq finds it automatically in the CMake configuration step.
+
+## Build ZEQ
+
+### Without pre-build Flatbuffers and Lunchbox
+
+ * run in a visual studio command line 
+ 
+`msbuild ALL_BUILD.vcxproj /m /v:m `
+and
+`msbuild INSTALL.vcxproj /m /v:m `
+
+### With pre-build Flatbuffers and Lunchbox
+ * you can simply build the project within the Visual Studio IDE
+
