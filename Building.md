@@ -1,4 +1,4 @@
-### Common dependencies
+# Common dependencies
 * ZeroMQ (libzmq 4.0)
 * Boost 1.41
 ** unit_test_framework component required for zeq
@@ -6,7 +6,7 @@
 * Git (to clone the CMake/common subtree and project dependencies)
 * Python 2.7.9 is required at the moment (CMake/common subtree to be fixed)
 
-### General
+# General
 The common process to build zeq on any platform is based on the superproject feature in the [CMake/common](https://github.com/Eyescale/CMake) subtree. Using this, several CMake subprojects (which typically depend on each other) can be build. In this case, the main dependencies are **FlatBuffers** and **Lunchbox**.
 ```
 git clone https://github.com/HBPVIS/zeq.git
