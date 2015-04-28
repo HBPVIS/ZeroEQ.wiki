@@ -26,6 +26,7 @@ Note: The version that is automatically found by CMake will be used. Manual chan
 ## Python
  * e.g. version 2.7.9
  * e.g. from http://continuum.io/downloads
+ * add it to your PATH environment variable
 
 ## Flatbuffers and Lunchbox
 
