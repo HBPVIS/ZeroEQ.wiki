@@ -1,8 +1,6 @@
 # Common dependencies
 * ZeroMQ (libzmq 4.0)
-* Boost 1.41
-- unit_test_framework component required for zeq
-- regex serialization filesystem system thread unit_test_framework required for lunchbox
+* Boost 1.41 (unit_test_framework component required for zeq; regex serialization filesystem system thread unit_test_framework required for Lunchbox)
 * Git (to clone the CMake/common subtree and project dependencies)
 * Python 2.7.9 is required at the moment (CMake/common subtree to be fixed)
 
