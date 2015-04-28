@@ -38,7 +38,7 @@ Also deprecated:
 
 ## Code review and CI
 
-All git commits must go through a pull request and must be code reviewed + validated by the Jenkins CI system to be merged. The build also pass the cppcheck run (static code analyser tool) and all unit tests must succeed.
+All git commits must go through a pull request and must be code reviewed + validated by the Jenkins CI system to be merged. The build must also pass the cppcheck run (static code analyser tool) and all unit tests must succeed.
 
 ## Supported platforms
 
