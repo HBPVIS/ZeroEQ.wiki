@@ -56,10 +56,10 @@ cmake 'path_to_build_dir' -DBoost_DEBUG=1
 * The executable must be added to the PATH environment variable
 
 ## Flatbuffers and Lunchbox
-* To be checked how to pre-build flatbuffers and Lunchbox in Windows so zeq finds it automatically in the CMake configuration step.
 * Clone flatbuffers from https://github.com/BlueBrain/flatbuffers.git
 * Clone Lunchbox from https://github.com/Eyescale/Lunchbox
 * Set the CMAKE_INSTALL_PREFIX to the desired install location
+* flatbuffers and Lunchbox will be installed in the specified location, including the corresponding projectConfig.cmake files, that can be later found by other projects by just specifying the directory in the CMAKE_PREFIX_PATH
 
 ## Build ZEQ
 
