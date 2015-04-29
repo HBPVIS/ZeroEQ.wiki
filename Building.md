@@ -38,7 +38,8 @@ After the build process is finished, the libraries will be created under build/l
 ```
 cmake 'path_to_build_dir' -DBoost_DEBUG=1
 ```
-
+* In addition, you need to build shared libraries, the static one won't work
+* Take a close look on the naming schema required to match with Lunchbox
 * The following environment variables need to be defined: BOOST_LIBRARYDIR, BOOST_ROOT (Warning! Beware of the backslashes, they can cause problems when present in the path definitions. Replace with forward slashes)
 * A common issue is that the boost version automatically found by CMake will always be used, and manual changes in the CMake configuration will have no effect. To be checked.
 
