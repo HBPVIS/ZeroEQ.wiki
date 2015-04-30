@@ -1,6 +1,8 @@
 ## CMakelists.txt
 
-`find_package(ZEQ REQUIRED NO_CMAKE_BUILDS_PATH)` # the `NO_CMAKE_BUILDS_PATH` argument skips the search of project build tress recently configured in a cmake-gui (Windows only)
+`find_package(ZEQ REQUIRED NO_CMAKE_BUILDS_PATH)`
+
+the `NO_CMAKE_BUILDS_PATH` argument skips the search of project build trees recently configured in a cmake-gui (Windows only). See more at the find_package [reference page](http://www.cmake.org/cmake/help/v2.8.8/cmake.html#command:find_package)
 
 `include_directories(${ZEQ_INCLUDE_DIRS})`
 
