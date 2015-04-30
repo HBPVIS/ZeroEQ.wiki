@@ -6,8 +6,6 @@ the `NO_CMAKE_BUILDS_PATH` argument skips the search of project build trees rece
 
 `include_directories(${ZEQ_INCLUDE_DIRS})`
 
-`link_directories(${ZEQ_LIBRARIES})`
-
 add `${ZEQ_LIBRARIES}` to `target_link_libraries`
 
 ## CMake
